@@ -19,6 +19,10 @@
 			@media screen and (orientation: portrait) {
 				#banner .image.foto { width: 60%; max-width: 18em; height: auto; min-height: 0; max-height: none; margin: 0 auto 3em; }
 			}
+			/* Seções em sequência sem a linha divisória do template entre elas
+			   (emenda: sem espaço abaixo; continuacao: sem linha nem espaço acima). */
+			#main > .inner > section.emenda { padding-bottom: 0; }
+			#main > .inner > section.continuacao { padding-top: 0; border-top: 0; }
 		</style>
 	</head>
 	<body class="is-preload">
@@ -48,13 +52,11 @@
 										<header>
 											<h1>Olá, seja bem-vindo(a) ao meu portfólio de dados<br />
 											</h1>
-											<p></p>
 										</header>
 										<p>
 Aqui eu mostro como resolvo problemas reais com dados: pipelines em produção, machine learning aplicado
 e a infraestrutura que mantém tudo rodando. Você também encontra minhas experiências, habilidades e
 formas de contato no final da página.</p>
-										</ul>
 									</div>
 									<span class="image object foto">
 										<img src="images/igor-monteiro.jpg" alt="Foto de Igor Monteiro Magro" />
@@ -63,7 +65,7 @@ formas de contato no final da página.</p>
 
 							
 							<!-- Sobre mim -->
-								<section>
+								<section class="emenda">
 									<header class="main">
 										<h1>Sobre Mim</h1>
 									</header>
@@ -74,12 +76,10 @@ formas de contato no final da página.</p>
 									<p>No meu TCC, defendido com nota máxima, desenvolvi detecção de anomalias em logs de rede com machine learning sobre 70 milhões de registros.
 										Busco uma oportunidade como Engenheiro de Dados, Engenheiro de Machine Learning ou Cientista de Dados.
 									</p>
-						
-							
-						
-						
+								</section>
+
 								<!-- Habilidades -->
-								<section>
+								<section class="continuacao">
 									<header class="major">
 										<h2>Habilidades</h2>
 									</header>
@@ -169,7 +169,7 @@ formas de contato no final da página.</p>
 
 							
 							<!-- Experiências Profissionais -->
-								<section>
+								<section class="emenda">
 									<header class="main">
 										<h1>Experiências Profissionais</h1>
 									</header>
@@ -206,15 +206,12 @@ formas de contato no final da página.</p>
 														Essas soluções trouxeram mais segurança, transparência e economia aos processos de TI da Prefeitura, com uso de tecnologias open source e automações sob medida.
 														</p>
 											</div>
-											
-										</div>
 
-							
-							
-							
-							
+										</div>
+								</section>
+
 								<!-- Projetos -->
-								<section>
+								<section class="continuacao emenda">
 									<header class="major">
 										<h1>Projetos</h1>
 									</header>
@@ -363,17 +360,17 @@ formas de contato no final da página.</p>
 									</div>
 								</section>
 
-						<!-- Sobre Mim -->
-								<section>
+						<!-- Contato -->
+								<section class="continuacao">
 									<header class="major">
 										<h2>Entre em contato</h2>
 									</header>
 									<p>Sinta-se à vontade para entrar em contato</p>
 									<ul class="contact">
 										<li class="icon solid fa-envelope">igormagro@live.com</li>
-										<li class="icon brands fa-linkedin">LinkedIn: <a href="https://www.linkedin.com/in/igor-monteiro-magro/">https://www.linkedin.com/in/igor-monteiro-magro/</a><br />
-										<li class="icon brands fa-github">GitHub: <a href="https://github.com/IgMnT">https://github.com/IgMnT</a><br />
-										<li class="icon solid fa-file">Currículo: <a href="curriculo-igor-monteiro.pdf" target="_blank">baixar PDF</a><br />
+										<li class="icon brands fa-linkedin">LinkedIn: <a href="https://www.linkedin.com/in/igor-monteiro-magro/">https://www.linkedin.com/in/igor-monteiro-magro/</a></li>
+										<li class="icon brands fa-github">GitHub: <a href="https://github.com/IgMnT">https://github.com/IgMnT</a></li>
+										<li class="icon solid fa-file">Currículo: <a href="curriculo-igor-monteiro.pdf" target="_blank">baixar PDF</a></li>
 									</ul>
 									<p>Design: <a href="https://html5up.net">HTML5 UP</a></p>
 								</section>
@@ -397,7 +394,6 @@ formas de contato no final da página.</p>
 						
 					</div>
 
-			</div>
 
 		<!-- Scripts -->
 			<script src="assets/js/jquery.min.js"></script>

@@ -19,6 +19,10 @@
 			@media screen and (orientation: portrait) {
 				#banner .image.foto { width: 60%; max-width: 18em; height: auto; min-height: 0; max-height: none; margin: 0 auto 3em; }
 			}
+			/* Seções em sequência sem a linha divisória do template entre elas
+			   (emenda: sem espaço abaixo; continuacao: sem linha nem espaço acima). */
+			#main > .inner > section.emenda { padding-bottom: 0; }
+			#main > .inner > section.continuacao { padding-top: 0; border-top: 0; }
 		</style>
 	</head>
 	<body class="is-preload">
@@ -48,11 +52,9 @@
 										<header>
 											<h1>Hi, welcome to my data portfolio<br />
 											</h1>
-											<p></p>
 										</header>
 										<p>
 This is where I show how I solve real problems with data: production pipelines, applied machine learning and the infrastructure that keeps it all running. You will also find my experience, skills and contact details at the end of the page.</p>
-										</ul>
 									</div>
 									<span class="image object foto">
 										<img src="../images/igor-monteiro.jpg" alt="Photo of Igor Monteiro Magro" />
@@ -61,7 +63,7 @@ This is where I show how I solve real problems with data: production pipelines, 
 
 							
 							<!-- Sobre mim -->
-								<section>
+								<section class="emenda">
 									<header class="main">
 										<h1>About Me</h1>
 									</header>
@@ -69,12 +71,10 @@ This is where I show how I solve real problems with data: production pipelines, 
 									</p>
 									<p>In my undergraduate thesis, defended with the highest grade, I built machine learning anomaly detection on 70 million network log records. I'm looking for a role as a Data Engineer, Machine Learning Engineer or Data Scientist, and I speak English (advanced) and German (intermediate).
 									</p>
-						
-							
-						
-						
+								</section>
+
 								<!-- Habilidades -->
-								<section>
+								<section class="continuacao">
 									<header class="major">
 										<h2>Skills</h2>
 									</header>
@@ -164,7 +164,7 @@ This is where I show how I solve real problems with data: production pipelines, 
 
 							
 							<!-- Experiências Profissionais -->
-								<section>
+								<section class="emenda">
 									<header class="main">
 										<h1>Professional Experience</h1>
 									</header>
@@ -199,15 +199,12 @@ This is where I show how I solve real problems with data: production pipelines, 
 														These solutions made the City Hall's IT processes more secure, transparent and cost-effective, using open-source technology and custom automation.
 														</p>
 											</div>
-											
-										</div>
 
-							
-							
-							
-							
+										</div>
+								</section>
+
 								<!-- Projetos -->
-								<section>
+								<section class="continuacao emenda">
 									<header class="major">
 										<h1>Projects</h1>
 									</header>
@@ -336,17 +333,17 @@ This is where I show how I solve real problems with data: production pipelines, 
 									</div>
 								</section>
 
-						<!-- Sobre Mim -->
-								<section>
+						<!-- Contato -->
+								<section class="continuacao">
 									<header class="major">
 										<h2>Get in Touch</h2>
 									</header>
 									<p>Feel free to reach out</p>
 									<ul class="contact">
 										<li class="icon solid fa-envelope">igormagro@live.com</li>
-										<li class="icon brands fa-linkedin">LinkedIn: <a href="https://www.linkedin.com/in/igor-monteiro-magro/">https://www.linkedin.com/in/igor-monteiro-magro/</a><br />
-										<li class="icon brands fa-github">GitHub: <a href="https://github.com/IgMnT">https://github.com/IgMnT</a><br />
-										<li class="icon solid fa-file">Resume: <a href="../resume-igor-monteiro.pdf" target="_blank">download PDF</a><br />
+										<li class="icon brands fa-linkedin">LinkedIn: <a href="https://www.linkedin.com/in/igor-monteiro-magro/">https://www.linkedin.com/in/igor-monteiro-magro/</a></li>
+										<li class="icon brands fa-github">GitHub: <a href="https://github.com/IgMnT">https://github.com/IgMnT</a></li>
+										<li class="icon solid fa-file">Resume: <a href="../resume-igor-monteiro.pdf" target="_blank">download PDF</a></li>
 									</ul>
 									<p>Design: <a href="https://html5up.net">HTML5 UP</a></p>
 								</section>
@@ -370,7 +367,6 @@ This is where I show how I solve real problems with data: production pipelines, 
 						
 					</div>
 
-			</div>
 
 		<!-- Scripts -->
 			<script src="../assets/js/jquery.min.js"></script>
