@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="'DejaVu Sans', Verdana, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3d4449" />
+    </marker>
+  </defs>
+
+  <rect width="800" height="500" fill="#ffffff" />
+
+  <!-- Título: só nomes de componentes, para servir em português e em inglês -->
+  <text x="40" y="58" font-size="21" font-weight="bold" fill="#3d4449">P1-Dev</text>
+  <text x="40" y="84" font-size="14.5" fill="#7f888f">Transactional Outbox · RabbitMQ · Redis Pub/Sub · SSE</text>
+
+  <!-- Caixas -->
+  <g fill="#ffffff" stroke="#8a9096" stroke-width="3">
+    <rect x="40" y="115" width="150" height="76" rx="12" />
+    <rect x="325" y="115" width="150" height="76" rx="12" stroke="#f06c6c" />
+    <rect x="610" y="115" width="150" height="76" rx="12" />
+    <rect x="325" y="245" width="150" height="76" rx="12" />
+    <rect x="52" y="363" width="150" height="76" rx="12" />
+    <rect x="46" y="369" width="150" height="76" rx="12" />
+    <rect x="40" y="375" width="150" height="76" rx="12" />
+    <rect x="325" y="375" width="150" height="76" rx="12" />
+    <rect x="610" y="375" width="150" height="76" rx="12" />
+  </g>
+
+  <!-- Nomes dos componentes -->
+  <g font-size="17" font-weight="bold" fill="#3d4449" text-anchor="middle">
+    <text x="115" y="159">Browser</text>
+    <text x="400" y="148">API</text>
+    <text x="685" y="148">PostgreSQL</text>
+    <text x="400" y="278">Redis</text>
+    <text x="115" y="408">Workers ×N</text>
+    <text x="400" y="408">RabbitMQ</text>
+    <text x="685" y="408">Outbox relay</text>
+  </g>
+  <g font-size="12.5" fill="#7f888f" text-anchor="middle">
+    <text x="400" y="170">Express</text>
+    <text x="685" y="170">videos + outbox</text>
+    <text x="400" y="300">Pub/Sub</text>
+    <text x="115" y="430">ffmpeg</text>
+    <text x="400" y="430">video-processing</text>
+    <text x="685" y="430">polling</text>
+  </g>
+
+  <!-- Fluxos -->
+  <g stroke="#3d4449" stroke-width="2.5" fill="none" marker-end="url(#seta)">
+    <!-- 1. Browser → API: upload -->
+    <line x1="192" y1="140" x2="321" y2="140" />
+    <!-- 6. API → Browser: SSE -->
+    <line x1="323" y1="168" x2="194" y2="168" />
+    <!-- 2. API → PostgreSQL: vídeo + evento da outbox na mesma transação -->
+    <line x1="477" y1="153" x2="606" y2="153" />
+    <!-- 3. Outbox relay lê o PostgreSQL -->
+    <line x1="685" y1="193" x2="685" y2="371" />
+    <!-- 3. Outbox relay → RabbitMQ: publish -->
+    <line x1="608" y1="413" x2="479" y2="413" />
+    <!-- 4. RabbitMQ → Workers: consume -->
+    <line x1="323" y1="413" x2="206" y2="413" />
+    <!-- 5. Workers → Redis: progresso -->
+    <polyline points="127,361 127,283 321,283" />
+    <!-- 6. Redis → API: subscribe -->
+    <line x1="400" y1="243" x2="400" y2="195" />
+  </g>
+
+  <!-- Rótulos dos fluxos -->
+  <g font-family="'DejaVu Sans Mono', Consolas, monospace" font-size="12.5" fill="#555b60" text-anchor="middle">
+    <text x="256" y="131">upload</text>
+    <text x="256" y="187">SSE</text>
+    <text x="541" y="144">INSERT</text>
+    <text x="541" y="174">1 TX</text>
+    <text x="722" y="287">SELECT</text>
+    <text x="543" y="404">publish</text>
+    <text x="264" y="404">consume</text>
+    <text x="224" y="274">progress</text>
+    <text x="443" y="224">subscribe</text>
+  </g>
+</svg>
