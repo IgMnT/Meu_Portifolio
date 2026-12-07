@@ -243,6 +243,21 @@ This is where I show how I solve real problems with data: production pipelines, 
 											</ul>
 										</article>
 										<article>
+											<a href="https://github.com/IgMnT/P1-Dev" class="image"><img src="../images/p1-arquitetura.svg" alt="Architecture diagram: the browser uploads the video to the Express API, which stores the video and the outbox event in PostgreSQL in the same transaction; the outbox relay publishes the job to the RabbitMQ queue, ffmpeg workers consume the queue and publish progress to Redis Pub/Sub, which the API streams to the browser over SSE" /></a>
+											<h3>Distributed Back-end for Video Processing</h3>
+											<p>Uploading a video and converting it into several resolutions does not fit in a single HTTP request. I built a back-end where the API only records the request and workers run the conversion with ffmpeg, receiving jobs through a durable RabbitMQ queue. The Transactional Outbox pattern makes sure no job is lost between PostgreSQL and the queue, and progress reaches the browser in real time through Redis Pub/Sub and SSE. Academic project, with its architecture decisions documented in nine ADRs.</p>
+											<h4>Tools used:
+</h4>
+															<ul>
+																<li>Node.js, Express and Clean Architecture</li>
+																<li>RabbitMQ (AMQP), Redis (Pub/Sub, caching and rate limiting) and PostgreSQL</li>
+																<li>ffmpeg, Docker Compose and node:test</li>
+															</ul>
+											<ul class="actions">
+												<li><a href="https://github.com/IgMnT/P1-Dev" class="button">Learn More</a></li>
+											</ul>
+										</article>
+										<article>
 											<a href="https://github.com/IgMnT/Projeto01-PropensaoDeCompra" class="image"><img src="../images/projeto04.png" alt="" /></a>
 											<h3>Health Insurance Cross-Sell Prediction</h3>
 											<p>A machine learning model that predicts how likely car insurance customers are to be interested in health insurance, served through a REST API to optimize cross-sell campaigns.

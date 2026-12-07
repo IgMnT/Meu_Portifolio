@@ -258,6 +258,21 @@ formas de contato no final da página.</p>
 											</ul>
 										</article>
 										<article>
+											<a href="https://github.com/IgMnT/P1-Dev" class="image"><img src="images/p1-arquitetura.svg" alt="Diagrama de arquitetura: o navegador envia o vídeo à API Express, que grava o vídeo e o evento da outbox no PostgreSQL na mesma transação; o outbox relay publica o job na fila do RabbitMQ, workers com ffmpeg consomem a fila e publicam o progresso no Redis Pub/Sub, que a API repassa ao navegador via SSE" /></a>
+											<h3>Back-end Distribuído para Processamento de Vídeos</h3>
+											<p>Enviar um vídeo e convertê-lo em várias resoluções não cabe numa requisição HTTP. Construí um back-end em que a API apenas registra o pedido e workers fazem a conversão com ffmpeg, recebendo os jobs por uma fila durável no RabbitMQ. O padrão Transactional Outbox garante que nenhum job se perca entre o PostgreSQL e a fila, e o progresso chega ao navegador em tempo real via Redis Pub/Sub e SSE. Projeto acadêmico, com as decisões de arquitetura documentadas em nove ADRs.</p>
+											<h4>As ferramentas utilizadas foram:
+</h4>
+															<ul>
+																<li>Node.js, Express e Clean Architecture</li>
+																<li>RabbitMQ (AMQP), Redis (Pub/Sub, cache e rate limiting) e PostgreSQL</li>
+																<li>ffmpeg, Docker Compose e node:test</li>
+															</ul>
+											<ul class="actions">
+												<li><a href="https://github.com/IgMnT/P1-Dev" class="button">Saiba Mais</a></li>
+											</ul>
+										</article>
+										<article>
 											<a href="https://github.com/IgMnT/Projeto01-PropensaoDeCompra" class="image"><img src="images/projeto04.png" alt="" /></a>
 											<h3>Previsão de Cross-Sell de Seguro de Saúde</h3>
 											<p>Este projeto desenvolve um modelo de machine learning para prever a propensão de clientes de seguro de automóvel a se interessarem por um seguro de saúde,
